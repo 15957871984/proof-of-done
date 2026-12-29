@@ -9,6 +9,11 @@ from xml.etree import ElementTree
 
 from check import expected, grade, unique_keys
 
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "qa"
 
@@ -72,6 +77,21 @@ class Distribution(unittest.TestCase):
         self.assertLessEqual(len(front.split("description: ", 1)[1].splitlines()[0]), 1024)
         self.assertEqual(list(map(int, re.findall(r"^(\d+)\. ", body, re.M))), list(range(1, 30)))
         self.assertIn("$qa", (SKILL / "agents/openai.yaml").read_text(encoding="utf-8"))
+
+    @unittest.skipIf(yaml is None, "Install PyYAML for metadata checks")
+    def test_metadata(self):
+        _, front, _ = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)
+        meta = yaml.safe_load(front)
+        self.assertEqual(meta["name"], SKILL.name)
+        self.assertEqual(meta["license"], "MIT")
+        self.assertIsInstance(meta["description"], str)
+        self.assertTrue(1 <= len(meta["description"].strip()) <= 1024)
+        ui = yaml.safe_load((SKILL / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
+        for field in ("display_name", "short_description", "default_prompt"):
+            self.assertIsInstance(ui[field], str)
+            self.assertTrue(ui[field].strip())
+        self.assertTrue(25 <= len(ui["short_description"]) <= 64)
+        self.assertIn("$" + meta["name"], ui["default_prompt"])
 
     def test_local_links_and_artwork(self):
         for path in ROOT.rglob("*.md"):

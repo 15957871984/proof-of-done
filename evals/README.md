@@ -27,6 +27,6 @@ python3 evals/check.py
 python3 -B -m unittest discover -s evals -v
 ```
 
-The first command reveals the key. The second runs deterministic packaging and grader tests, without invoking a model. For behavior changes compare the same prompts and permissions on a saved baseline and a candidate. Record negative results, then test an unseen case. Do not infer general model reliability from a public example.
+CI installs PyYAML 6.0.3 for the metadata test. Without it, only that test is skipped. The first command reveals the key. The second runs deterministic packaging and grader tests, without invoking a model. For behavior changes compare the same prompts and permissions on a saved baseline and a candidate. Record negative results, then test an unseen case. Do not infer general model reliability from a public example.
 
-第一条命令显示答案，第二条检查打包结构和评分器，不调用模型。改动技能时，使用相同输入和权限对比旧版与新版，记录失败案例，再用未见样本复核。单个公开样例无法证明通用可靠性。
+自动检查会安装 PyYAML 6.0.3，本地未安装时只跳过元数据解析测试。第一条命令显示答案，第二条检查打包结构和评分器，不调用模型。改动技能时，使用相同输入和权限对比旧版与新版，记录失败案例，再用未见样本复核。单个公开样例无法证明通用可靠性。
