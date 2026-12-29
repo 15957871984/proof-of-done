@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proof of Done · 专业自审"
+  short_description: "Verify outcomes, test counterexamples and report gaps"
+  default_prompt: "Use $qa to verify the current deliverable against the original request. Report the evidence and remaining gaps in my language."
