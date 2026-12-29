@@ -1,5 +1,8 @@
 import json
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -37,6 +40,15 @@ class Exercise(unittest.TestCase):
     def test_evidence_required(self):
         self.answers["C"]["evidence"] = " "
         self.assertTrue(grade(self.answers))
+
+    def test_cli_encodings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "report.json"
+            for codec in ("utf-8", "utf-8-sig", "utf-16"):
+                with self.subTest(codec=codec):
+                    report.write_bytes(json.dumps(self.answers).encode(codec))
+                    subprocess.run([sys.executable, str(ROOT / "evals/check.py"), str(report)],
+                                   check=True, stdout=subprocess.PIPE)
 
     def test_schema(self):
         for bad in ([], {}, 3, {"A": 1, "B": 2, "C": 3}):

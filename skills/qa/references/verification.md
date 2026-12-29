@@ -23,7 +23,7 @@ Select relevant checks only. Work in permitted environments. Record the version,
 ## Data, experiments and research
 
 - Trace decisive numbers to raw records. Check units, time windows, missing and repeated IDs, joins, exclusions, sample selection and denominators. Hand-check a small example and recompute independently.
-- Test sensitivity to outliers, grouping, definitions, confounders and multiple comparisons. Check weighting, controls and representativeness. Bound causal claims and generalization. Preserve unfavorable results.
+- Test sensitivity to outliers, grouping, definitions, confounders and multiple comparisons. Check weighting, controls, sample size, statistical uncertainty and representativeness. Bound causal claims and generalization. Preserve unfavorable results.
 - For an exactly-once claim, compare recipient counts against the intended roster. Totals cannot distinguish a duplicate paired with an omission. Missing IDs alone do not prove a delivery failure.
 
 ## Strategy, decisions and backtests

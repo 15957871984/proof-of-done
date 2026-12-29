@@ -1,4 +1,4 @@
 interface:
   display_name: "Proof of Done · 专业自审"
-  short_description: "Verify outcomes, test counterexamples and report gaps"
-  default_prompt: "Use $qa to verify the current deliverable against the original request. Report the evidence and remaining gaps in my language."
+  short_description: "Test outcomes and report gaps · 实测成果、独立复核、说明风险"
+  default_prompt: "Use $qa to verify the current deliverable and report evidence and gaps in the original task’s language. 请沿用原任务语言。"

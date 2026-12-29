@@ -62,7 +62,7 @@ def main():
             print(batch, json.dumps(expected(batch)))
         return
     try:
-        report = json.loads(args.report.read_text(encoding="utf-8"),
+        report = json.loads(args.report.read_bytes(),
                             object_pairs_hook=unique_keys)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
