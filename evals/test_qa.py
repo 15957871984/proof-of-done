@@ -81,6 +81,7 @@ class Distribution(unittest.TestCase):
     @unittest.skipIf(yaml is None, "Install PyYAML for metadata checks")
     def test_metadata(self):
         _, front, _ = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)
+        yaml.safe_load((ROOT / ".github/workflows/check.yml").read_text(encoding="utf-8"))
         meta = yaml.safe_load(front)
         self.assertEqual(meta["name"], SKILL.name)
         self.assertEqual(meta["license"], "MIT")
